@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoramento de Ambientes - IoT </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --cor-principal: #005c47;
+            --cor-secundaria: #3498db;
+            --cor-fundo: #ecf0f1;
+            --cor-branca: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-principal);
+        }
+
+        header {
+            background-color: var(--cor-principal);
+            color: var(--cor-branca);
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header img {
+            height: 80px;
+            margin-top: 10px;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            background-color: #1e1e1e;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            padding: 14px 20px;
+            text-decoration: none;
+            color: var(--cor-branca);
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .menu a img {
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+
+        .menu a:hover {
+            background-color: var(--cor-principal);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: var(--cor-branca);
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .sensor {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .sensor h3 {
+            color: var(--cor-secundaria);
+        }
+
+        iframe {
+            width: 450px;
+            /* Mantém o tamanho proporcional */
+            height: 260px;
+            /* Altura igual ao exemplo */
+            max-width: 100%;
+            /* Responsivo para telas menores */
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            iframe {
+                width: 100%;
+                /* Em celulares, o gráfico ocupa toda a largura */
+                height: 220px;
+            }
+        }
+    </style>
+    <script>
+        function showEnvironment(env) {
+            const environments = document.getElementsByClassName('environment');
+            for (let i = 0; i < environments.length; i++) {
+                environments[i].classList.add('hidden');
+            }
+            document.getElementById(env).classList.remove('hidden');
+        }
+
+        // Mostrar o primeiro ambiente por padrão
+        window.onload = () => showEnvironment('ambiente1');
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <h1> Monitoramento de Ambientes - IoT</h1>
+
+    </header>
+
+    <nav class="menu">
+        <a href="javascript:void(0)" onclick="showEnvironment('ambiente1')">
+            <img src="imagens/distancia.png" alt="Sensor de Distância" width="30" height="30"> Distância
+        </a>
+        <a href="javascript:void(0)" onclick="showEnvironment('ambiente2')">
+            <img src="imagens/umidade.png" alt="Sensor de Umidade" width="30" height="30"> Umidade
+        </a>
+        <a href="javascript:void(0)" onclick="showEnvironment('ambiente3')">
+            <img src="imagens/temperatura.png" alt="Sensor de Temperatura" width="30" height="30"> Temperatura
+        </a>
+    </nav>
+
+    <section id="ambiente1" class="container environment">
+        <h2>Sensor de Distância</h2>
+
+        <div class="sensor">
+            <h3 style="color: #27ae60;"> Distância</h3>
+            <iframe width="450" height="260" style="border: 1px solid #d4efdf;"
+                src="https://thingspeak.com/channels/3035846/charts/1?bgcolor=%23eafaf1&color=%2327ae60&dynamic=true&results=60&type=line">
+            </iframe>
+        </div>
+
+        <div class="sensor">
+            <h3 style="color: #27ae60;"> Distancia em CM</h3>
+            <iframe width="450" height="260" style="border: 1px solid #d4efdf;"
+                src="https://thingspeak.com/channels/3035846/widgets/1122837"></iframe>
+
+        </div>
+
+    </section>
+
+    <section id="ambiente2" class="container environment hidden">
+        <h2 style="color:#2980b9;"> Sensor de Umidade do Solo </h2>
+        <div class="sensor">
+            <h3> Umidade do Solo</h3>
+            <iframe width="450" height="260" style="border: 1px solid #d4efdf;"
+                src="https://thingspeak.com/channels/3035846/charts/2?bgcolor=%23eaf4fb&color=%232980b9&dynamic=true&results=60&type=line&update=15">
+                </iframe>
+
+
+        </div>
+
+        <div class="sensor">
+            <h3 style="color:#2980b9;"> Umidade em %</h3>
+            <iframe width="450" height="260" style="border: 1px solid #d4efdf;"
+                src="https://thingspeak.com/channels/3035846/widgets/1122838"></iframe>
+        </div>
+    </section>
+
+    <section id="ambiente3" class="container environment hidden">
+        <h2 style="color: #d35400;">Sensor de Temperatura</h2>
+
+        <div class="sensor">
+            <h3 style="color: #d35400;"> Temperatura </h3>
+            <iframe width="450" height="260" style="border: 1px solid #fad7a0;"
+                src="https://thingspeak.com/channels/3035846/charts/3?bgcolor=%23fdf3e6&color=%23d35400&dynamic=true&results=60&type=line&update=15">
+            </iframe>
+
+        </div>
+
+
+
+        <div class="sensor">
+            <h3 style="color: #d35400;">Temperatura em Graus Celcius</h3>
+            <iframe width="450" height="260" style="border: 1px solid #fad7a0;"
+                src="https://thingspeak.com/channels/3035846/widgets/1122839"></iframe>
+        </div>
+    </section>
+
+
+
+</body>
+
+</html>
